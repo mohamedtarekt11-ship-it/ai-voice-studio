@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0A0B0E" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="صوتي" />
+<title>استوديو الصوت الذكي (نسخة مستقلة بدون إنترنت)</title>
+<style>
+  :root{color-scheme:dark;--bg:#0A0B0E;--card:#12141A;--well:#0B0D12;--line:#222631;--txt:#F1F5F9;--muted:#94A3B8;--red:#EF4444;--blue:#3B82F6;--amber:#F59E0B}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding-bottom:44px}
+  header{position:sticky;top:0;z-index:20;background:rgba(10,11,14,.94);backdrop-filter:blur(8px);border-bottom:1px solid #1D212B;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+  .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#e11d48,#b91c1c);display:grid;place-items:center;font-size:17px}
+  .badge{font-size:11px;color:#86efac;border:1px solid rgba(34,197,94,.35);background:rgba(34,197,94,.1);padding:4px 9px;border-radius:6px;white-space:nowrap}
+  main{max-width:960px;margin:0 auto;padding:16px;display:grid;gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  h2{margin:0 0 10px;font-size:16px;font-weight:700}
+  textarea,select{width:100%;background:var(--well);color:var(--txt);border:1px solid #262C3B;border-radius:10px;padding:12px;font-family:inherit;font-size:15px}
+  textarea{min-height:180px;resize:vertical;line-height:1.8}
+  textarea:focus,select:focus{outline:none;border-color:var(--red)}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:12px;color:var(--muted)}
+  .btn{min-height:44px;border-radius:10px;border:1px solid #2A3040;background:#0D0F14;color:var(--txt);padding:10px 14px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .btn:hover{border-color:#475569}
+  .btn:disabled{opacity:.65;cursor:wait}
+  .btn-red{width:100%;min-height:54px;background:linear-gradient(90deg,#be123c,#ef4444,#e11d48);border:none;color:#fff;font-size:16px;font-weight:800;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .btn-tag{min-height:38px;padding:6px 11px;font-size:12px;border-color:rgba(245,158,11,.35);background:#181512;color:#fde68a}
+  .err{display:none;margin-top:10px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.45);color:#fecaca;border-radius:10px;padding:12px;font-size:13px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .grid2{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:680px){.grid2{grid-template-columns:1fr 1fr}}
+  label{display:flex;justify-content:space-between;font-size:12px;color:#CBD5E1;margin-bottom:5px;font-weight:600}
+  input[type=range]{width:100%;accent-color:var(--blue);height:28px}
+  .progress-wrap{margin-top:12px;background:#0B0D12;border:1px solid #1E222D;border-radius:10px;padding:12px}
+  .bar{height:8px;background:#1E2433;border-radius:999px;overflow:hidden;margin-top:8px}
+  .fill{height:100%;width:0%;background:linear-gradient(90deg,#ef4444,#fb7185);transition:width .2s}
+  .small{font-size:12px;color:var(--muted)}
+  .history-item{border-top:1px solid #1E222D;padding:10px 0;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px}
+  .history-item:first-child{border-top:none}
+  .spin{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">🎙️</div><span>استوديو الصوت الذكي</span></div>
+  <span class="badge">مجاني 100% بدون إنترنت</span>
+</header>
+<main>
+  <section class="card">
+    <h2>نص السكربت (بدون حد أقصى — يدعم 30,000+ كلمة)</h2>
+    <textarea id="script" placeholder="اكتب أو الصق أي نص مهما كان طوله...">أهلاً بيكم يا جماعة في حلقة جديدة! [يبتسم ويضحك] النهارده هنجرب أغرب تجربة في تاريخ القناة، والتكلفة وصلت حوالي مية وتمانين جنيه بس! ده إحنا صورنا حداشر محاولة فاشلة قبل ما نوصل للنتيجة دي 😂 [قهقهة] لو إنت لسه جديد معانا، اضغط لايك واشترك في القناة عشان نوصل ألف مشترك جديد الأسبوع ده! [تصفيق]</textarea>
+    <div class="meta">
+      <div class="row">
+        <button class="btn" type="button" onclick="pasteTxt()">لصق</button>
+        <button class="btn" type="button" onclick="document.getElementById('script').value='';updateStats();">مسح</button>
+      </div>
+      <div id="stats">0 كلمة · 0 حرف · 0 جزء</div>
+    </div>
+    <div style="margin-top:12px" class="row">
+      <span class="small">وسوم الضحك:</span>
+      <button class="btn btn-tag" type="button" onclick="ins(' [يضحك] ')">[يضحك]</button>
+      <button class="btn btn-tag" type="button" onclick="ins(' [قهقهة] ')">[قهقهة]</button>
+      <button class="btn btn-tag" type="button" onclick="ins(' [يبتسم ويضحك] ')">[يبتسم ويضحك]</button>
+      <button class="btn btn-tag" type="button" onclick="ins(' [ضحكة مكتومة] ')">[ضحكة مكتومة]</button>
+      <button class="btn btn-tag" type="button" onclick="ins(' 😂 ')">😂</button>
+    </div>
+
+    <div id="errBox" class="err">
+      <span id="errText"></span>
+      <button class="btn" type="button" style="min-height:36px;padding:4px 12px;font-size:12px" onclick="startReading()">إعادة المحاولة</button>
+    </div>
+
+    <button id="playBtn" class="btn btn-red" type="button" onclick="startReading()">▶ توليد الصوت وقراءة النص بالكامل</button>
+
+    <div class="progress-wrap">
+      <div class="row" style="justify-content:space-between">
+        <span id="status" class="small">جاهز للتشغيل الفوري داخل المتصفح — لا يحتاج خادم أو إنترنت.</span>
+        <div class="row">
+          <button class="btn" type="button" onclick="togglePause()" id="pauseBtn" style="min-height:36px;padding:4px 12px;font-size:12px">إيقاف مؤقت</button>
+          <button class="btn" type="button" onclick="stopReading()" style="min-height:36px;padding:4px 12px;font-size:12px">إيقاف</button>
+        </div>
+      </div>
+      <div class="bar"><div id="fill" class="fill"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>الصوت والمكساج والموسيقى الخلفية</h2>
+    <div class="grid2">
+      <div>
+        <label><span>الصوت المتاح على جهازك</span></label>
+        <select id="voiceSel"></select>
+      </div>
+      <div>
+        <label><span>بداية الصوت (Lead-in)</span></label>
+        <select id="leadInSel">
+          <option value="0">0s (مباشر)</option>
+          <option value="0.3">0.3s</option>
+          <option value="0.4" selected>0.4s (افتراضي — يحفظ أول كلمة)</option>
+          <option value="0.5">0.5s</option>
+          <option value="1">1s</option>
+        </select>
+      </div>
+      <div>
+        <label><span>الموسيقى الخلفية (WebAudio)</span></label>
+        <select id="musicSel">
+          <option value="none">بدون موسيقى</option>
+          <option value="calm">بيانو هادئ</option>
+          <option value="beat">إيقاع حماسي</option>
+          <option value="pad">خلفية سينمائية</option>
+        </select>
+      </div>
+      <div>
+        <label><span>السرعة</span><span id="rateVal">1.00x</span></label>
+        <input id="rate" type="range" min="0.5" max="2" step="0.05" value="1" oninput="document.getElementById('rateVal').textContent=Number(this.value).toFixed(2)+'x'" />
+      </div>
+      <div>
+        <label><span>نغمة الصوت (Pitch)</span><span id="pitchVal">1.00</span></label>
+        <input id="pitch" type="range" min="0.5" max="1.8" step="0.05" value="1" oninput="document.getElementById('pitchVal').textContent=Number(this.value).toFixed(2)" />
+      </div>
+      <div>
+        <label><span>مستوى الصوت</span><span id="volVal">100%</span></label>
+        <input id="vol" type="range" min="0" max="1" step="0.05" value="1" oninput="document.getElementById('volVal').textContent=Math.round(this.value*100)+'%'" />
+      </div>
+      <div>
+        <label><span>مستوى الموسيقى</span><span id="mVolVal">25%</span></label>
+        <input id="mVol" type="range" min="0" max="100" step="1" value="25" oninput="document.getElementById('mVolVal').textContent=this.value+'%'" />
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>سجل التشغيل</h2>
+    <div id="hist"><p class="small">لم يتم تشغيل مقاطع بعد.</p></div>
+  </section>
+</main>
+<script>
+const scriptEl = document.getElementById('script');
+const statsEl = document.getElementById('stats');
+const statusEl = document.getElementById('status');
+const fillEl = document.getElementById('fill');
+const voiceSel = document.getElementById('voiceSel');
+const playBtn = document.getElementById('playBtn');
+const errBox = document.getElementById('errBox');
+const errText = document.getElementById('errText');
+const histEl = document.getElementById('hist');
+
+let chunks = [], idx = 0, running = false, paused = false, musicTimer = null, keepAliveDelay = null, keepAliveTimer = null, audioCtx = null;
+const historyItems = [];
+
+function showErr(msg){ errText.textContent = msg; errBox.style.display = 'flex'; }
+function hideErr(){ errBox.style.display = 'none'; errText.textContent = ''; }
+function setBtnBusy(busy){
+  playBtn.disabled = busy;
+  playBtn.innerHTML = busy ? '<span class="spin"></span><span>جاري التوليد والتشغيل...</span>' : '▶ توليد الصوت وقراءة النص بالكامل';
+}
+function renderHistory(){
+  if(!historyItems.length){ histEl.innerHTML = '<p class="small">لم يتم تشغيل مقاطع بعد.</p>'; return; }
+  histEl.innerHTML = historyItems.map((h,i)=>'<div class="history-item"><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+h.label+'</span><button class="btn" type="button" style="min-height:34px;padding:4px 10px;font-size:12px" onclick="replayHist('+i+')">تشغيل</button></div>').join('');
+}
+function replayHist(i){ scriptEl.value = historyItems[i].text; updateStats(); startReading(); }
+
+function splitChunks(text, max=900){
+  const norm = text.replace(/\r\n/g,'\n').trim();
+  if(!norm) return [];
+  const paras = norm.split(/\n+/).map(p=>p.trim()).filter(Boolean);
+  const out = []; let buf = '';
+  for(const p of paras){
+    const sents = p.match(/[^.!؟?۔…;\n]+(?:[.!؟?۔…;\n]+|$)/g) || [p];
+    for(const s of sents){
+      const t = s.trim(); if(!t) continue;
+      if(!buf) buf = t;
+      else if(buf.length + 1 + t.length <= max) buf += ' ' + t;
+      else { out.push(buf); buf = t; }
+    }
+    if(buf.length >= max*0.8){ out.push(buf); buf=''; }
+  }
+  if(buf) out.push(buf);
+  return out;
+}
+function cleanForSpeech(t){
+  return t
+    .replace(/\[يبتسم ويضحك\]/g,' هاها! ')
+    .replace(/\[ضحكة مكتومة\]/g,' هيهي! ')
+    .replace(/\[قهقهة\]/g,' هاهاهاها! ')
+    .replace(/\[يضحك\]/g,' هاهاها! ')
+    .replace(/\[ضحكة شريرة\]/g,' مواهاهاها! ')
+    .replace(/[😂🤣]+/g,' هاهاها! ')
+    .replace(/ه{3,}/g,' هاهاها! ')
+    .replace(/\[[^\]]+\]/g,' ')
+    .replace(/!\s*!+/g,'!')
+    .replace(/\s+([!؟?.،,])/g,'$1')
+    .replace(/\s{2,}/g,' ').trim();
+}
+function updateStats(){
+  const t = scriptEl.value.trim();
+  const words = t ? t.split(/\s+/).length : 0;
+  const ch = splitChunks(t).length;
+  statsEl.textContent = words.toLocaleString('en-US') + ' كلمة · ' + scriptEl.value.length.toLocaleString('en-US') + ' حرف · ' + ch + ' جزء';
+}
+scriptEl.addEventListener('input', updateStats);
+function ins(tag){
+  const s = scriptEl.selectionStart ?? scriptEl.value.length;
+  const e = scriptEl.selectionEnd ?? scriptEl.value.length;
+  scriptEl.value = scriptEl.value.slice(0,s) + tag + scriptEl.value.slice(e);
+  scriptEl.focus(); updateStats();
+}
+async function pasteTxt(){
+  try { scriptEl.value = await navigator.clipboard.readText(); updateStats(); }
+  catch { statusEl.textContent = 'استخدم لصق الهاتف داخل مربع النص.'; }
+}
+
+function populateVoices(vs){
+  const sorted = [...vs].sort((a,b)=>{
+    const score = (x)=> x.lang.toLowerCase()==='ar-eg'?3 : x.lang.toLowerCase()==='ar-sa'?2 : x.lang.toLowerCase().startsWith('ar')?1 : 0;
+    return score(b) - score(a);
+  });
+  voiceSel.innerHTML = sorted.length
+    ? sorted.map((v,i)=>'<option value="'+i+'">'+v.name+' ('+v.lang+')</option>').join('')
+    : '<option value="-1">الصوت الافتراضي للنظام</option>';
+  window.__voices = sorted;
+  return sorted;
+}
+function waitForVoices(timeoutMs=3000){
+  if(!('speechSynthesis' in window)) return Promise.resolve([]);
+  const now = speechSynthesis.getVoices() || [];
+  if(now.length) return Promise.resolve(populateVoices(now));
+  return new Promise(resolve=>{
+    let done=false, poll=null, tm=null;
+    const finish=()=>{
+      if(done) return; done=true;
+      if(poll) clearInterval(poll);
+      if(tm) clearTimeout(tm);
+      resolve(populateVoices(speechSynthesis.getVoices() || []));
+    };
+    try { speechSynthesis.addEventListener('voiceschanged', ()=>{ if((speechSynthesis.getVoices()||[]).length) finish(); }); } catch {}
+    poll = setInterval(()=>{ if((speechSynthesis.getVoices()||[]).length) finish(); }, 100);
+    tm = setTimeout(finish, timeoutMs);
+  });
+}
+if('speechSynthesis' in window){ waitForVoices(3000); }
+
+async function cancelAndSettle(leadInSec){
+  if(!('speechSynthesis' in window)) return;
+  const wasBusy = speechSynthesis.speaking || speechSynthesis.pending;
+  try { speechSynthesis.cancel(); } catch {}
+  if(wasBusy){
+    await new Promise(resolve=>{
+      const t0 = Date.now();
+      const poll = setInterval(()=>{
+        if((!speechSynthesis.speaking && !speechSynthesis.pending) || Date.now()-t0>=420){
+          clearInterval(poll); resolve();
+        }
+      }, 30);
+    });
+  }
+  const ms = Math.max(0, Math.round(leadInSec*1000));
+  const wait = wasBusy ? Math.max(260, ms) : ms;
+  if(wait > 0) await new Promise(r=>setTimeout(r, wait));
+}
+
+function stopMusic(){ if(musicTimer){clearInterval(musicTimer);musicTimer=null;} }
+function stopKeepAlive(){
+  if(keepAliveDelay){clearTimeout(keepAliveDelay);keepAliveDelay=null;}
+  if(keepAliveTimer){clearInterval(keepAliveTimer);keepAliveTimer=null;}
+}
+function startKeepAlive(){
+  stopKeepAlive();
+  // Wait 11.5s before first keep-alive tick so the opening word is NEVER interrupted
+  keepAliveDelay = setTimeout(()=>{
+    if(!running) return;
+    keepAliveTimer = setInterval(()=>{
+      try{
+        if(paused || !running) return;
+        if(speechSynthesis.speaking){
+          if(speechSynthesis.paused) speechSynthesis.resume();
+          else { speechSynthesis.pause(); speechSynthesis.resume(); }
+        }
+      }catch{}
+    }, 10000);
+  }, 11500);
+}
+function wakeAudioContext(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume().catch(()=>{});
+  }catch{}
+}
+function startMusic(){
+  stopMusic();
+  const type = document.getElementById('musicSel').value;
+  if(type==='none') return;
+  try{
+    wakeAudioContext();
+    let step=0;
+    const notes = type==='calm' ? [261.6,329.6,392,493.8,220,261.6,329.6,392] : type==='pad' ? [146.8,174.6,220,261.6] : [110,130.8,146.8,164.8];
+    const ms = type==='pad' ? 1600 : type==='calm' ? 620 : 320;
+    musicTimer = setInterval(()=>{
+      if(!running||paused) return;
+      const vol = (Number(document.getElementById('mVol').value)/100)*0.12;
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type==='beat' ? 'triangle' : 'sine';
+      o.frequency.value = notes[step % notes.length];
+      const now = audioCtx.currentTime;
+      g.gain.setValueAtTime(0.0001,now);
+      g.gain.linearRampToValueAtTime(vol,now+0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001,now+(ms/1000)*1.3);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(now); o.stop(now+(ms/1000)*1.35);
+      step++;
+    }, ms);
+  }catch{}
+}
+function stopReading(){
+  running=false; paused=false;
+  stopKeepAlive(); stopMusic();
+  if('speechSynthesis' in window){ try{speechSynthesis.cancel();}catch{} }
+  setBtnBusy(false);
+  statusEl.textContent='تم الإيقاف.';
+  document.getElementById('pauseBtn').textContent='إيقاف مؤقت';
+}
+function togglePause(){
+  if(!running || !('speechSynthesis' in window)) return;
+  if(paused){ paused=false; speechSynthesis.resume(); document.getElementById('pauseBtn').textContent='إيقاف مؤقت'; statusEl.textContent='متابعة القراءة...'; }
+  else { paused=true; speechSynthesis.pause(); document.getElementById('pauseBtn').textContent='متابعة'; statusEl.textContent='موقوف مؤقتاً.'; }
+}
+function speakNext(){
+  if(!running) return;
+  if(idx >= chunks.length){
+    running=false; stopKeepAlive(); stopMusic(); fillEl.style.width='100%';
+    setBtnBusy(false);
+    statusEl.textContent='اكتملت قراءة جميع الأجزاء ('+chunks.length+'/'+chunks.length+')!';
+    historyItems.unshift({ label: scriptEl.value.trim().slice(0,90) + ' ('+chunks.length+' جزء)', text: scriptEl.value.trim() });
+    renderHistory();
+    return;
+  }
+  const pct = Math.round(((idx)/chunks.length)*100);
+  fillEl.style.width = Math.max(4, pct)+'%';
+  statusEl.textContent = 'جاري قراءة الجزء '+(idx+1)+' من '+chunks.length+' ('+pct+'%)';
+  const cleaned = cleanForSpeech(chunks[idx]);
+  if(!cleaned){ idx++; speakNext(); return; }
+  const u = new SpeechSynthesisUtterance(cleaned);
+  const selIdx = Number(voiceSel.value);
+  if(window.__voices && window.__voices[selIdx]){ u.voice = window.__voices[selIdx]; u.lang = window.__voices[selIdx].lang; }
+  else { u.lang = 'ar-EG'; }
+  u.rate = Number(document.getElementById('rate').value);
+  u.pitch = Number(document.getElementById('pitch').value);
+  u.volume = Number(document.getElementById('vol').value);
+  u.onend = ()=>{ if(!running) return; idx++; speakNext(); };
+  u.onerror = ()=>{ if(!running) return; idx++; speakNext(); };
+  try { speechSynthesis.speak(u); }
+  catch { idx++; speakNext(); }
+}
+async function startReading(){
+  hideErr();
+  if(!('speechSynthesis' in window)){
+    showErr('هذا المتصفح لا يدعم ميزة تحويل النص إلى صوت (SpeechSynthesis). جرب Chrome أو Safari.');
+    return;
+  }
+  const raw = scriptEl.value.trim();
+  if(!raw){
+    showErr('يرجى كتابة نص أولاً قبل التشغيل.');
+    return;
+  }
+  // Wake audio output directly inside click gesture
+  wakeAudioContext();
+  stopReading();
+  setBtnBusy(true);
+  statusEl.textContent = 'جاري تجهيز الصوت...';
+  fillEl.style.width = '6%';
+  chunks = splitChunks(raw);
+  const leadInSec = Number(document.getElementById('leadInSel').value) || 0;
+  await waitForVoices(3000);
+  await cancelAndSettle(leadInSec);
+  idx = 0; running = true; paused = false;
+  startMusic(); startKeepAlive(); speakNext();
+}
+updateStats();
+</script>
+</body>
+</html>
